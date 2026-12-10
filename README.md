@@ -8,7 +8,7 @@ The core message is: **“Building Technology That Creates Real Impact.”**
 
 ## Stack
 
-- **Next.js 16.5** (App Router, Turbopack, Cache Components)
+- **Next.js 16.5** (App Router, Turbopack development, webpack production, Cache Components)
 - **TypeScript**
 - **Tailwind CSS v4** (CSS-first theme tokens)
 - **GSAP** (journey card float, section reveals)
@@ -45,6 +45,8 @@ Copy `.env.example` to a local environment file and replace its placeholders. `.
 
 This is a server-rendered Next.js application with middleware/proxy behavior; it must run as a Node.js application, not as a static `out/` export.
 
+Hostinger’s managed build environment provides a glibc version below the GLIBC 2.29 required by the native Next.js 16 Turbopack SWC binary. The production build therefore uses `next build --webpack`, which can fall back to WebAssembly SWC on that host. Tailwind is compiled through PostCSS for the webpack build; Turbopack remains in use for local development.
+
 1. Use a Hostinger plan or VPS that supports a persistent Node.js application (Node.js 20.9 or newer).
 2. Connect the GitHub repository `bilalkazii/bilalkazii-portfolio` to the Hostinger Node.js application.
 3. Add these server-only environment variables in Hostinger before building:
@@ -62,7 +64,7 @@ This is a server-rendered Next.js application with middleware/proxy behavior; it
 
 ```bash
 npm run dev        # development server
-npm run build      # production build
+npm run build      # production build (webpack for Hostinger compatibility)
 npm run start      # serve the production build
 npm run lint       # ESLint
 npm run typecheck  # TypeScript checks
