@@ -40,14 +40,14 @@ export function JourneyMilestones({
 
     ringRefs.current.forEach((ring, index) => {
       if (!ring) return;
-      const target = index === activeIndex ? 1.24 : 1;
+      const target = index === activeIndex ? 1.1 : 1;
       ring.scale.x += (target - ring.scale.x) * damping;
       ring.scale.y += (target - ring.scale.y) * damping;
       ring.scale.z += (target - ring.scale.z) * damping;
 
       const material = ring.material as THREE.MeshStandardMaterial;
       if (material) {
-        const emissiveTarget = index === activeIndex ? 0.9 : 0.18;
+        const emissiveTarget = index === activeIndex ? 0.42 : 0.12;
         material.emissiveIntensity +=
           (emissiveTarget - material.emissiveIntensity) * damping;
       }
@@ -87,7 +87,7 @@ export function JourneyMilestones({
             <torusGeometry
               args={[
                 0.82,
-                0.024,
+                0.018,
                 tier === "mobile" ? 6 : 8,
                 tier === "mobile" ? 24 : 40,
               ]}
@@ -108,7 +108,7 @@ export function JourneyMilestones({
             <torusGeometry
               args={[
                 0.6,
-                0.045,
+                0.03,
                 tier === "mobile" ? 6 : 8,
                 tier === "mobile" ? 24 : 40,
               ]}

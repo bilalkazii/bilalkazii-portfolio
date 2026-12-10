@@ -1,6 +1,7 @@
 "use client";
 
 import { JourneyCamera } from "./journey-camera";
+import { JourneyCar } from "./journey-car";
 import { JourneyClouds } from "./journey-clouds";
 import { JourneyMilestones } from "./journey-milestone";
 import { JourneyRoad } from "./journey-road";
@@ -51,6 +52,7 @@ export function JourneyScene({ progressRef, tier }: JourneySceneProps) {
       <JourneyTrees tier={tier} />
       <JourneyClouds tier={tier} />
       <JourneyMilestones progressRef={progressRef} tier={tier} />
+      <JourneyCar progressRef={progressRef} tier={tier} />
       <JourneyCamera progressRef={progressRef} tier={tier} />
     </>
   );
